@@ -3,15 +3,16 @@ import express from "express";
 
 import {
   registerUser,
-  loginUser
+  loginUser,
+  verifyEmail,
+  resendOTP
 } from "../controllers/authController.js";
 
 const router = express.Router();
 
-// Student registration
 router.post("/register", registerUser);
-
-// Student login
+router.post("/verify-email", verifyEmail);
+router.post("/resend-otp", resendOTP);
 router.post("/login", loginUser);
 
 export default router;
