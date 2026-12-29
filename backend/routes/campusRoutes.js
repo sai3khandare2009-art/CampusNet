@@ -1,5 +1,10 @@
 import express from "express";
 
+import {
+  createRoom,
+  getRoomsByFloor
+} from "../controllers/roomController.js";
+
 import authMiddleware from "../middleware/authMiddleware.js";
 import adminMiddleware from "../middleware/adminMiddleware.js";
 
@@ -37,6 +42,20 @@ router.post(
   authMiddleware,
   adminMiddleware,
   createFloor
+);
+// Room routes
+
+router.get(
+  "/floors/:floorId/rooms",
+  authMiddleware,
+  getRoomsByFloor
+);
+
+router.post(
+  "/rooms",
+  authMiddleware,
+  adminMiddleware,
+  createRoom
 );
 
 export default router;
